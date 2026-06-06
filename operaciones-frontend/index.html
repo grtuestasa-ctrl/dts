@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja y Operaciones - MicroFin</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para los íconos gerenciales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="operaciones-layout">
+        <!-- Barra Superior Horizontal -->
+        <header class="top-nav">
+            <div class="brand">
+                <h2><i class="fas fa-cash-register"></i> MicroFin <span>Operaciones</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Los data-target son clave para que tu Router.js sepa qué pantalla cargar -->
+                <button class="nav-item active" data-target="caja">
+                    <i class="fas fa-hand-holding-usd"></i> Ventanilla (Caja)
+                </button>
+                <button class="nav-item" data-target="clientes">
+                    <i class="fas fa-users"></i> Clientes
+                </button>
+                <button class="nav-item" data-target="cierre">
+                    <i class="fas fa-lock"></i> Cierre de Caja
+                </button>
+            </nav>
+            <div class="user-controls">
+                <div class="user-info">
+                    <span class="user-name">Caja 01 - Gian Marco</span>
+                    <span class="user-role">Cajero</span>
+                </div>
+                <button class="btn-logout" title="Cerrar Sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenedor Principal SPA -->
+        <main class="main-content">
+            <div id="app-root" class="content-area">
+                <!-- Pantalla de carga temporal mientras JavaScript arranca -->
+                <div class="card" style="text-align: center; padding: 50px;">
+                    <h2><i class="fas fa-circle-notch fa-spin" style="color: var(--accent-color);"></i></h2>
+                    <p style="margin-top: 15px; color: var(--text-secondary);">Abriendo ventanilla...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- VITAL: Script principal (El motor que inyectará las vistas) -->
+    <script type="module" src="js/controllers/app.js"></script>
+</body>
+</html>
